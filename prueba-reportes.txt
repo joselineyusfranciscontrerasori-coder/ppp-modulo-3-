@@ -35,3 +35,11 @@ app.post('/datos', (req, res) => {
 app.listen(port, () => {
   console.log(`Servidor en http://localhost:${port}`);
 });
+
+
+
+
+
+al probar estas rutas me colocó un []
+y en chrome sale impresión con formato 
+estilistico 
