@@ -1,0 +1,9 @@
+{
+  "tipo": "aceras",
+  "descripcion": "no ocupar las aceras sin antes avisar"
+}
+
+{
+  "tipo": "Ambiente",
+  "descripcion": "Acumulación de residuos en una zona comunitaria"
+}
