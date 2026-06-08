@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Prueba POST /registro</title>
+</head>
+<body>
+  <h1>Formulario prueba POST /registro</h1>
+  <form id="f" action="/registro" method="post">
+    <label>Nombre: <input name="nombre" required></label><br>
+    <label>Mensaje: <input name="mensaje" required></label><br>
+    <button type="submit">Enviar POST</button>
+  </form>
+
+  <p>También puedes enviar JSON con el botón siguiente:</p>
+  <button id="jsSend">Enviar JSON via fetch</button>
+
+<script>
+document.getElementById('f').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const data = {
+    nombre: e.target.nombre.value,
+    mensaje: e.target.mensaje.value
+  };
+  const res = await fetch('/registro', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  });
+  const json = await res.json();
+  alert(JSON.stringify(json));
+});
+
+document.getElementById('jsSend').addEventListener('click', async ()=>{
+  const data = { nombre: 'Maria', mensaje: 'Hola comunidad' };
+  const res = await fetch('/registro', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+  const json = await res.json();
+  alert(JSON.stringify(json));
+});
+</script>
+</body>
+</html>
